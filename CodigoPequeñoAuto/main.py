@@ -1,8 +1,9 @@
 from ble_manager import BluetoothManager
 from movimientos import ManejadorMovimientos
+from time import sleep
 
 def main():
-    bluetooth_manager = BluetoothManager("ESP32-AUTOMOVIL","A1B5-C4CF2-D5BA-1427B53AD843")
+    bluetooth_manager = BluetoothManager("ESP32-AUTOMOVIL","A1B5-C4F2-D5BA-1427B53AD843")
     driver_manager = ManejadorMovimientos(700)
     
     while True:
@@ -11,4 +12,9 @@ def main():
             print(f"Comando recibido: {datos_recibidos}")
             driver_manager.ejecutar_comando(datos_recibidos)
         else:
-            driver_manager.ejecutar_comando("P")
+            print("Esperando comandos...")
+            #driver_manager.ejecutar_comando("P")
+        sleep(1)
+
+
+main()

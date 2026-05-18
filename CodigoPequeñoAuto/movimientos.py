@@ -73,11 +73,11 @@ class ManejadorMovimientos:
     def atras_izquierda(self, velocidad=None):
         if velocidad is None:
             velocidad = self.velocidad
-        self.in1.off()
-        self.in2.on()
+        self.in1.on()
+        self.in2.off()
         self.in3.off()
         self.in4.on()
-        self.ena.duty(velocidad)
+        self.ena.duty(velocidad/2)
         self.enb.duty(velocidad)
 
     def atras_derecha(self, velocidad=None):

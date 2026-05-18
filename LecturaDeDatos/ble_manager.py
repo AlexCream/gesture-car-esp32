@@ -1,4 +1,4 @@
-import LecturaDeDatos.ble_manager as ble_manager
+import bluetooth as ble_manager
 
 class BluetoothManager:
     def __init__(self, nombre_dispositivo="ESP32-MPU6050", servicio_uuid="B0BE-BE11-015E-CC51C0C05E47"):
