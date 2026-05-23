@@ -91,21 +91,20 @@ class ManejadorMovimientos:
         self.enb.duty(velocidad)
 
     def ejecutar_comando(self, comando):
-        if comando == "P":
-            self.parar()
-        elif comando == "D":
-            self.adelante()
-        elif comando == "R":
-            self.atras()
-        elif comando == "DL":
-            self.adelante_izquierda()
-        elif comando == "DR":
-            self.adelante_derecha()
-        elif comando == "RL":
-            self.atras_izquierda()
-        elif comando == "RR":
-            self.atras_derecha()
-        else:
-            self.parar()  # Comando desconocido, parar por seguridad
-
-
+        match comando:
+            case "P":
+                self.parar()
+            case "D":
+                self.adelante()
+            case "R":
+                self.atras()
+            case "DL":
+                self.adelante_izquierda()
+            case "DR":
+                self.adelante_derecha()
+            case "RL":
+                self.atras_izquierda()
+            case "RR":
+                self.atras_derecha()
+            case _:
+                self.parar()

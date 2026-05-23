@@ -9,12 +9,11 @@ def main():
     while True:
         datos_recibidos = bluetooth_manager.recibir_datos()
         if datos_recibidos:
-            print(f"Comando recibido: {datos_recibidos}")
+            #print(f"Comando recibido: {datos_recibidos}")
             driver_manager.ejecutar_comando(datos_recibidos)
         else:
-            print("Esperando comandos...")
-            #driver_manager.ejecutar_comando("P")
-        sleep(1)
-
+            #print("Esperando comandos...")
+            driver_manager.ejecutar_comando("P")
+        sleep(0.01)
 
 main()

@@ -17,11 +17,12 @@ class BluetoothManager:
     def _ble_callback(self, event, data):
         if event == 1:  # CONNECT
             self.conectado = True
-            print("Dispositivo conectado")
+            #print("Dispositivo conectado")
         elif event == 2:  # DISCONNECT
             self.conectado = False
-            print("Dispositivo desconectado")
+            #print("Dispositivo desconectado")
             self.ble.gap_advertise(100, self._adv_payload)
+            self.ultimo_recibido = None
         elif event == 3:  # WRITE
             #conn_handle, attr_handle = data
             valor = self.ble.gatts_read(self.rx_handle)
