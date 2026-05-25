@@ -24,6 +24,12 @@ class BluetoothManager:
         """Registra un handler para eventos BLE centrales (usado por BLECliente)."""
         self._central_irq = handler
 
+    def pausar_publicidad(self):
+        self.ble.gap_advertise(None)
+
+    def reanudar_publicidad(self):
+        self.ble.gap_advertise(100, self._adv_payload)
+
     def _ble_callback(self, event, data):
         if event == 1:   # PC conectada
             self._conn_handle = data[0]

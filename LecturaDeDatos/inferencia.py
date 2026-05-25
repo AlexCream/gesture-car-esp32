@@ -24,13 +24,11 @@ _CAPAS = (6, 64, 32, 7)
 def _relu(v):
     return [x if x > 0 else 0.0 for x in v]
 
-
 def _softmax(v):
     m = max(v)
     e = [math.exp(x - m) for x in v]
     s = sum(e)
     return [x / s for x in e]
-
 
 def _dense(x, raw, w_off, b_off, in_d, out_d):
     """Capa densa leyendo pesos directo del buffer binario (sin crear listas de floats)."""
@@ -42,7 +40,6 @@ def _dense(x, raw, w_off, b_off, in_d, out_d):
         for j in range(out_d):
             out[j] += xi * fila[j]
     return out
-
 
 class ModeloGestos:
     def __init__(self, archivo="pesos_modelo.bin"):

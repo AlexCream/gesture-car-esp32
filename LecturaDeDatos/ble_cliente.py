@@ -27,7 +27,8 @@ def _nombre_adv(adv_data):
 class BLECliente:
     def __init__(self, manager):
         # Reutiliza la misma instancia BLE del BluetoothManager
-        self._ble = manager.ble
+        self._ble     = manager.ble
+        self._manager = manager
         manager.set_central_irq(self._irq)
 
         self._conectado   = False
@@ -49,12 +50,14 @@ class BLECliente:
 
         elif event == _IRQ_PERIPHERAL_CONNECT:
             self._conn_handle = data[0]
+            self._manager.pausar_publicidad()
             self._ble.gattc_discover_services(self._conn_handle)
 
         elif event == _IRQ_PERIPHERAL_DISCONNECT:
             self._conectado   = False
             self._conn_handle = None
             self._rx_handle   = None
+            self._manager.reanudar_publicidad()
             print("Carro desconectado")
 
         elif event == _IRQ_GATTC_SERVICE_RESULT:

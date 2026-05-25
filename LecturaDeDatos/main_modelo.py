@@ -40,7 +40,19 @@ if carro:
     carro.buscar()
 
 while True:
-    ax, ay, az, gx, gy, gz = sensor.leer_datos()
+    try:
+        ax, ay, az, gx, gy, gz = sensor.leer_datos()
+    except OSError:
+        print("Sensor perdido, reiniciando...")
+        sleep_ms(500)
+        try:
+            sensor = SensorMPU6050()
+            print("Sensor recuperado")
+        except OSError:
+            pass
+        sleep_ms(INTERVALO_MS)
+        continue
+
     cmd, confianza = modelo.predecir([ax, ay, az, gx, gy, gz])
 
     if confianza < CONFIANZA_MINIMA:
