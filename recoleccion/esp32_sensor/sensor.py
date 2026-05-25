@@ -22,7 +22,7 @@ class SensorMPU6050:
         ax = self.leer_palabra(0x3B) / 16384.0
         ay = self.leer_palabra(0x3D) / 16384.0
         az = self.leer_palabra(0x3F) / 16384.0
-        gx = self.leer_palabra(0x43) / 131.0
-        gy = self.leer_palabra(0x45) / 131.0
-        gz = self.leer_palabra(0x47) / 131.0
-        return ax, ay, az, gx, gy, gz
+        # gx = self.leer_palabra(0x43) / 131.0
+        # gy = self.leer_palabra(0x45) / 131.0
+        # gz = self.leer_palabra(0x47) / 131.0
+        return ax, ay, az #gx, gy, gz

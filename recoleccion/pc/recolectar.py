@@ -71,7 +71,7 @@ def parsear_datos(mensaje: str):
     try:
         partes  = mensaje.split(", ")
         valores = [float(p.split(":")[1]) for p in partes]
-        return valores if len(valores) == 6 else None
+        return valores if len(valores) == 3 else None
     except Exception:
         return None
 
@@ -98,10 +98,9 @@ def mostrar_estado():
     if not ultimo_dato:
         print("  [sensor] esperando datos...")
         return
-    ax, ay, az, gx, gy, gz = ultimo_dato
+    ax, ay, az = ultimo_dato
     sugerido = inferir_posicion(ax, ay, az)
-    print(f"  Sensor : AX:{ax:+.2f}  AY:{ay:+.2f}  AZ:{az:+.2f} | "
-          f"GX:{gx:+6.1f}  GY:{gy:+6.1f}  GZ:{gz:+6.1f}")
+    print(f"  Sensor : AX:{ax:+.2f}  AY:{ay:+.2f}  AZ:{az:+.2f}")
     _, desc_sugerido = LABELS[sugerido]
     print(f"  Detecta: [{sugerido.upper():2s}]  {desc_sugerido}")
 
@@ -183,7 +182,7 @@ async def main():
         with open(ARCHIVO_CSV, "a", newline="", encoding="utf-8") as f:
             writer = csv.writer(f)
             if archivo_nuevo:
-                writer.writerow(["ax", "ay", "az", "gx", "gy", "gz", "gesto"])
+                writer.writerow(["ax", "ay", "az", "gesto"])
             await capturar_loop(writer, f)
 
         await cliente.stop_notify(UUID_TX)

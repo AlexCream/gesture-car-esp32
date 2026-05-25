@@ -14,7 +14,7 @@ from tensorflow import keras
 
 import os
 CARPETA = os.path.dirname(os.path.abspath(__file__))
-ARCHIVO_CSV     = os.path.join(CARPETA, "datos_gestos.csv")
+ARCHIVO_CSV     = os.path.join(CARPETA, "..", "recoleccion", "pc", "datos_gestos.csv")
 ARCHIVO_MODELO  = os.path.join(CARPETA, "modelo_gestos.keras")
 ARCHIVO_SCALER  = os.path.join(CARPETA, "scaler.pkl")
 ARCHIVO_ENCODER = os.path.join(CARPETA, "encoder.pkl")
@@ -24,7 +24,7 @@ df = pd.read_csv(ARCHIVO_CSV)
 print(f"Total de muestras: {len(df)}")
 print(f"Distribución:\n{df['gesto'].value_counts()}\n")
 
-X = df[["ax", "ay", "az", "gx", "gy", "gz"]].values
+X = df[["ax", "ay", "az"]].values
 y = df["gesto"].values
 
 # --- Codificar etiquetas y escalar ---
@@ -42,7 +42,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 # --- Modelo ---
 modelo = keras.Sequential([
-    keras.layers.Input(shape=(6,)),
+    keras.layers.Input(shape=(3,)),
     keras.layers.Dense(64, activation="relu"),
     keras.layers.Dropout(0.3),
     keras.layers.Dense(32, activation="relu"),

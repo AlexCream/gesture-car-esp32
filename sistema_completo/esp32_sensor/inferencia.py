@@ -18,7 +18,7 @@ MAPA_COMANDOS = {
 }
 
 # Tamaños de cada capa: entrada → oculta1 → oculta2 → salida
-_CAPAS = (6, 64, 32, 7)
+_CAPAS = (3, 64, 32, 7)
 
 
 def _relu(v):
@@ -57,8 +57,8 @@ class ModeloGestos:
         self._labels = labels
 
         # Scaler
-        self._mean = struct.unpack_from("6f", raw, offset); offset += 24
-        self._std  = struct.unpack_from("6f", raw, offset); offset += 24
+        self._mean = struct.unpack_from("3f", raw, offset); offset += 12
+        self._std  = struct.unpack_from("3f", raw, offset); offset += 12
 
         # Guardar offsets de cada capa (no desempacar todavia)
         in1, h1, h2, out = _CAPAS
@@ -74,13 +74,13 @@ class ModeloGestos:
 
     def predecir(self, valores):
         """
-        valores: lista [ax, ay, az, gx, gy, gz]
+        valores: lista [ax, ay, az]
         retorna: (comando, confianza)  ej: ("D", 0.94)
         """
         in1, h1, h2, out = _CAPAS
 
         # Normalizar
-        x = [(valores[i] - self._mean[i]) / self._std[i] for i in range(6)]
+        x = [(valores[i] - self._mean[i]) / self._std[i] for i in range(3)]
 
         # Forward pass
         x = _relu(_dense(x, self._raw, self._W1_off, self._b1_off, in1, h1))

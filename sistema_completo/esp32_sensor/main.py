@@ -41,7 +41,7 @@ if carro:
 
 while True:
     try:
-        ax, ay, az, gx, gy, gz = sensor.leer_datos()
+        ax, ay, az = sensor.leer_datos()
     except OSError:
         print("Sensor perdido, reiniciando...")
         sleep_ms(500)
@@ -53,7 +53,7 @@ while True:
         sleep_ms(INTERVALO_MS)
         continue
 
-    cmd, confianza = modelo.predecir([ax, ay, az, gx, gy, gz])
+    cmd, confianza = modelo.predecir([ax, ay, az])
 
     if confianza < CONFIANZA_MINIMA:
         cmd = "?"

@@ -49,9 +49,9 @@ class BluetoothManager:
                 self._central_irq(event, data)
 
     def enviar_datos(self, mensaje):
-        if self.conectado and self._conn_handle is not None:
+        if self.conectado:
             try:
-                self.ble.gatts_notify(self._conn_handle, self.tx_handle, mensaje.encode())
+                self.ble.gatts_notify(0, self.tx_handle, mensaje.encode())
             except OSError:
                 pass
 

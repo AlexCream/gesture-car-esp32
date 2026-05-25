@@ -18,9 +18,9 @@ UUID_RX_ESCLAVO = "6E400002-A1B5-C4F2-D5BA-1427B53AD843"
 CONFIANZA_MINIMA = 0.80
 
 CARPETA         = os.path.dirname(os.path.abspath(__file__))
-ARCHIVO_MODELO  = os.path.join(CARPETA, "modelo_gestos.keras")
-ARCHIVO_SCALER  = os.path.join(CARPETA, "scaler.pkl")
-ARCHIVO_ENCODER = os.path.join(CARPETA, "encoder.pkl")
+ARCHIVO_MODELO  = os.path.join(CARPETA, "..", "entrenamiento", "modelo_gestos.keras")
+ARCHIVO_SCALER  = os.path.join(CARPETA, "..", "entrenamiento", "scaler.pkl")
+ARCHIVO_ENCODER = os.path.join(CARPETA, "..", "entrenamiento", "encoder.pkl")
 
 MAPA_COMANDOS = {
     "parar":              "P",

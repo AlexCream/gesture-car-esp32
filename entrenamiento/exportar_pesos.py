@@ -3,7 +3,7 @@ Exporta los pesos del modelo a formato binario para MicroPython.
 El formato binario usa 4 bytes por float en vez de ~20 bytes en Python,
 lo que permite cargar el modelo en el ESP32 sin MemoryError.
 
-Genera: LecturaDeDatos/pesos_modelo.bin  (subir al ESP32 de la mano)
+Genera: sistema_completo/esp32_sensor/pesos_modelo.bin  (subir al ESP32 de la mano)
 """
 
 import os
@@ -16,7 +16,7 @@ CARPETA        = os.path.dirname(os.path.abspath(__file__))
 ARCHIVO_MODELO  = os.path.join(CARPETA, "modelo_gestos.keras")
 ARCHIVO_SCALER  = os.path.join(CARPETA, "scaler.pkl")
 ARCHIVO_ENCODER = os.path.join(CARPETA, "encoder.pkl")
-DESTINO         = os.path.join(CARPETA, "..", "LecturaDeDatos", "pesos_modelo.bin")
+DESTINO         = os.path.join(CARPETA, "..", "sistema_completo", "esp32_sensor", "pesos_modelo.bin")
 
 # ── Cargar modelo ──────────────────────────────────────────────────────────
 
